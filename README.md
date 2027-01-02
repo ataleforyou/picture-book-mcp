@@ -5,7 +5,7 @@
 A free skill and an MCP server for making a children's picture book in Claude, ChatGPT, Gemini and other assistants. The skill takes you from an idea to finished pages with the assistant you already have. The server puts the pages together and shows you the book, which you can have printed as an A4 hardback. Both are by [A Tale for You](https://www.ataleforyou.com), a small Swedish publisher of picture books made to order.
 
 - **Address:** `https://www.ataleforyou.com/mcp/print` (streamable HTTP)
-- **Login:** none. No key, no account, nothing to install.
+- **Login:** none. No key, no account, nothing to install. (A marketplace that asks for a sign-in has [two addresses](#connect-it) instead.)
 - **Price:** the tools are free. You pay only if you order a printed book, and you do that on ataleforyou.com, never in the chat.
 - **Registry name:** `com.ataleforyou/picture-books` in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.ataleforyou)
 
@@ -43,6 +43,11 @@ None of the tools orders or charges anything.
 **Claude** (web, desktop, phone): Settings, Connectors, Add custom connector, and paste the address. For printing only there is also a [listing in Claude's directory](https://claude.ai/directory/a-tale-for-you).
 
 **Grok:** [grok.com/connectors](https://grok.com/connectors), New Connector, Custom, and paste the address.
+
+**Marketplaces that ask for a sign-in** (Grok's and Cursor's): they list a tool that creates anything only for a user who has signed in, so there the same tools stand at two addresses, which [`mcp.json`](mcp.json) names.
+
+- `https://www.ataleforyou.com/mcp/print/read`: `plan_picture_book` and `get_print_price`. They only read, and ask for no login.
+- `https://www.ataleforyou.com/mcp/print/make`: the tools that put a book together and show it. You sign in once with a code mailed to your e-mail address. No account is made, and the address is used for nothing but the code.
 
 **ChatGPT:** with developer mode on, add an app with the address above and no authentication.
 
@@ -108,7 +113,7 @@ Only what an assistant needs: the skill, the plugin manifests and the registry e
 
 | File | For |
 |:--|:--|
-| `plugin.json`, `mcp.json` | Assistants that read the [Agent Plugins](https://agent-plugins.org) format |
+| `plugin.json`, `mcp.json` | Assistants and marketplaces that read the [Agent Plugins](https://agent-plugins.org) format: the two addresses above |
 | `.claude-plugin/` | Claude Code |
 | `gemini-extension.json` | Gemini CLI |
 | `server.json` | The MCP registry |

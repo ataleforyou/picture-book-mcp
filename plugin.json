@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "picture-book-maker",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Make a children's picture book with your assistant, from idea to finished pages, and have it printed as an A4 hardback.",
   "author": {
     "name": "A Tale for You",

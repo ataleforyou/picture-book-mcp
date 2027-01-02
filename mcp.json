@@ -3,7 +3,11 @@
   "mcpServers": {
     "picture-book": {
       "type": "streamable-http",
-      "url": "https://www.ataleforyou.com/mcp/print"
+      "url": "https://www.ataleforyou.com/mcp/print/read"
+    },
+    "picture-book-make": {
+      "type": "streamable-http",
+      "url": "https://www.ataleforyou.com/mcp/print/make"
     }
   }
 }
